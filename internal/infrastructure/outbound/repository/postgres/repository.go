@@ -447,8 +447,7 @@ func (r *Repository) UpdatePassword(ctx context.Context, id int64, newPassword s
 func (r *Repository) UpdateAvatar(ctx context.Context, id int64, avatarURL string) error {
 	start := time.Now()
 	r.log.Debug("Updating user avatar in database",
-		slog.Int64("id", id),
-		slog.String("avatarURL", avatarURL))
+		slog.Int64("id", id))
 
 	updatedAt := pgtype.Timestamptz{Time: time.Now(), Valid: true}
 

@@ -251,9 +251,7 @@ func (s *Service) UpdatePassword(ctx context.Context, id int64, oldPassword, new
 }
 
 func (s *Service) UpdateAvatar(ctx context.Context, id int64, avatarURL string) error {
-	s.log.Debug("Updating user avatar",
-		slog.Int64("id", id),
-		slog.String("avatarURL", avatarURL))
+	s.log.Debug("Updating user avatar", slog.Int64("id", id))
 
 	err := s.repo.UpdateAvatar(ctx, id, avatarURL)
 	if err != nil {

@@ -255,8 +255,7 @@ func (d *UserServiceCacheDecorator) UpdatePassword(ctx context.Context, id int64
 
 func (d *UserServiceCacheDecorator) UpdateAvatar(ctx context.Context, id int64, avatarURL string) error {
 	d.log.Debug("Updating user avatar with cache decorator",
-		slog.Int64("user_id", id),
-		slog.String("avatar_url", avatarURL))
+		slog.Int64("user_id", id))
 
 	err := d.service.UpdateAvatar(ctx, id, avatarURL)
 	if err != nil {
