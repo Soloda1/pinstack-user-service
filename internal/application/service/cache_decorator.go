@@ -25,7 +25,7 @@ func NewUserServiceCacheDecorator(
 	userCache cache.UserCache,
 	log output.Logger,
 	metrics output.MetricsProvider,
-) input.UserService {
+) *UserServiceCacheDecorator {
 	return &UserServiceCacheDecorator{
 		service:   service,
 		userCache: userCache,

@@ -5,7 +5,6 @@ import (
 	"errors"
 	"log/slog"
 	"pinstack-user-service/internal/domain/models"
-	input "pinstack-user-service/internal/domain/ports/input"
 	output "pinstack-user-service/internal/domain/ports/output"
 
 	"github.com/jackc/pgx/v5"
@@ -18,7 +17,7 @@ type Service struct {
 	metrics output.MetricsProvider
 }
 
-func NewUserService(repo output.UserRepository, log output.Logger, metrics output.MetricsProvider) input.UserService {
+func NewUserService(repo output.UserRepository, log output.Logger, metrics output.MetricsProvider) *Service {
 	return &Service{repo: repo, log: log, metrics: metrics}
 }
 
